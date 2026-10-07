@@ -1,0 +1,44 @@
+# Exchange MoveRequest Dashboard – Wiki
+
+Willkommen im Wiki zum **Exchange-MoveRequest-Dashboard** – einem einzelnen PowerShell-Skript, das ein
+Live-Dashboard für Postfachverschiebungen (MoveRequests) auf einem Exchange Server 2019 On-Premises
+bereitstellt.
+
+## Seitenübersicht
+
+| Seite | Inhalt |
+|---|---|
+| [[Installation]] | Voraussetzungen, Clone, erster Start, Autostart |
+| [[Parameter]] | Alle `-Parameter` mit Standardwerten und Beispielen |
+| [[API-Routen]] | HTTP-Endpoints des Mini-Webservers für eigene Auswertungen |
+| [[Architektur]] | Stabilitätskern, Caches, Runspace-Pool, Logging |
+| [[Fehlerbehebung]] | Häufige Fehler und deren Lösungen |
+
+## Kurzfassung
+
+```powershell
+# Administrative Exchange Management Shell
+.\Exchange-MoveRequest-Dashboard.ps1
+# -> http://localhost:8585/
+```
+
+**Was es kann**
+
+- Live-Tabelle aller MoveRequests, Aktualisierung per AJAX ohne Seiten-Reload
+- Aktive Jobs (`InProgress`, `CompletionInProgress`, `Queued`) immer oben
+- Postfächer auswählen und direkt verschieben (`New-MoveRequest`)
+- Suspendierte Aufträge fortsetzen (`Resume-MoveRequest`)
+- Abgeschlossene Aufträge aufräumen (`Remove-MoveRequest`)
+- Vorabtest mit `-WhatIf`, Priorität und BadItemLimit aus der GUI wählen
+
+**Wer braucht es?**
+
+Jede/n, die/der während einer Postfachmigration live mitverfolgen will, welche Postfächer gerade
+verschoben werden, wie weit die laufenden Jobs sind – ohne sich dafür eine Exchange Management Shell
+offen zu halten und von Hand `Get-MoveRequest`/`Get-MoveRequestStatistics` abzusetzen.
+
+## Hinweise
+
+- Das Skript muss **als Administrator** ausgeführt werden (`HttpListener`).
+- Logfiles landen in `C:\ExchangeMigrationLog`.
+- Lizenz: MIT, Autor: Rocco Ammon.
