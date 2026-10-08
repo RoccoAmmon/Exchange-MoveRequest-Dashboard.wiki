@@ -85,14 +85,25 @@ Hintergrundjobs (Erstellen, Resume, Remove) laufen.
 Aktionen auf bestehende Aufträge. JSON-Body:
 
 ```json
-{ "Aktion": "resume", "BatchName": "MBX2026Q1", "Alle": false }
+{ "Aktion": "resume", "BatchName": "MBX2026Q1", "Alle": false, "Identity": "" }
 ```
 
 | Feld | Bedeutung |
 |---|---|
 | `Aktion` | `resume` (suspendierte fortsetzen) oder `remove` (abgeschlossene löschen) |
-| `BatchName` | Ziel-Batch; leer = alle |
+| `BatchName` | Ziel-Batch; leer = alle (wenn `Alle` true) |
 | `Alle` | `true` = globale Aktion über alle passenden Aufträge |
+| `Identity` | *(seit v2.4)* Identity **einer einzelnen** Anforderung – z. B. aus der `Identity`-Eigenschaft einer Detailzeile von `/api/data` |
+
+Auswahlregel: `Identity` hat Vorrang, dann `Alle`, dann `BatchName`. Ohne alle drei meldet der
+Server einen Fehler.
+
+```json
+{ "Aktion": "resume", "Identity": "0a1b2c3d-...\\user@firma.de" }
+```
+
+Damit lässt sich genau die eine Zeile bedienen, für die im Dashboard hinter dem Status
+der Button **„Abschließen"** steht – ohne den ganzen Batch mitzuziehen.
 
 `remove` löscht ausschließlich die MoveRequest-Einträge, die Postfächer bleiben unberührt.
 

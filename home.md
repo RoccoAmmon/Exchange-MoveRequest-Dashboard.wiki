@@ -26,6 +26,8 @@ bereitstellt.
 
 - Live-Tabelle aller MoveRequests, Aktualisierung per AJAX ohne Seiten-Reload
 - Aktive Jobs (`InProgress`, `CompletionInProgress`, `Queued`) immer oben
+- Suspendierte Einzelanforderung per Button **„Abschließen"** direkt in der Zeile
+  (auch `AutoSuspended`), Batch- und Global-Variante zusätzlich
 - Postfächer auswählen und direkt verschieben (`New-MoveRequest`)
 - Suspendierte Aufträge fortsetzen (`Resume-MoveRequest`)
 - Abgeschlossene Aufträge aufräumen (`Remove-MoveRequest`)
