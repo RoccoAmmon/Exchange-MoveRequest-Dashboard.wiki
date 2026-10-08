@@ -8,14 +8,43 @@
 **Lösung:** PowerShell als Administrator starten (Rechtsklick → „Als Administrator ausführen"),
 Exchange Management Shell öffnen, Skript erneut starten.
 
-### Port bereits belegt
-**Ursache:** Eine andere Instanz oder ein anderer Dienst nutzt `8585`.
+### Fehler 32 beim Start – „… da sie von einem anderen Prozess verwendet wird"
+
+**Symptom** im Log (Zeile `$Listener.Start()`):
+
+```text
+[FEHLER] KRITISCHER FEHLER: Ausnahme beim Aufrufen von "Start" mit 0 Argument(en):
+"Der Prozess kann nicht auf die Datei zugreifen, da sie von einem anderen Prozess verwendet wird"
+```
+
+**Ursache:** Das ist **kein** belegter TCP-Port, sondern die URL-Präfix-Registrierung
+`http://localhost:8585/` bei `http.sys` (Win32-Fehler 32 = `ERROR_SHARING_VIOLATION`).
+Nur ein `HttpListener` kann ein Präfix belegen – verursacht hat es also fast immer ein
+**zweites Dashboard**, nämlich:
+
+- eine zweite Instanz desselben Skripts (doppelt gestartet, Fenster noch offen), oder
+- die alte Version `live_moverequest_statistik.ps1` (gleicher Standard-Port 8585).
+
+**Warum `netstat` danach nichts zeigt:** Die gescheiterte Registrierung wird sofort wieder
+freigegeben. Ein Port-Check *nach* dem Fehler ist also ohne Aussagekraft – die Spur ist kalt.
 
 **Lösung:**
 ```powershell
-netstat -ano | findstr :8585
+# 1. Andere Instanz suchen (Pfadangabe im CommandLine verrät es)
+Get-CimInstance Win32_Process |
+    Where-Object { $_.CommandLine -match 'Moverequest-Dashboard|live_moverequest_statistik' } |
+    Select-Object ProcessId, CommandLine
+
+# 2. Beenden, z. B.
+Stop-Process -Id <PID>
+
+# 3. Oder mit abweichendem Port starten
 .\Exchange-MoveRequest-Dashboard.ps1 -Port 9090
 ```
+
+**Seit v2.5** erledigt das Skript diese Diagnose selbst: es meldet weitere laufende Instanzen
+bereits beim Start und schreibt beim Fehlschlag die zum Fehlerzeitpunkt laufenden Prozesse,
+die Port-Listener (PID/Prozess) und die `netsh`-Reservierungen ins Log – dazu drei Abhilfen.
 
 ### Cmdlets nicht gefunden (`Get-MoveRequest` unbekannt)
 **Ursache:** Die Exchange Management Shell wurde nicht geladen (normale PowerShell gestartet).
