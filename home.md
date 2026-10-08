@@ -28,6 +28,9 @@ bereitstellt.
 - Aktive Jobs (`InProgress`, `CompletionInProgress`, `Queued`) immer oben
 - Suspendierte Einzelanforderung per Button **„Abschließen"** direkt in der Zeile
   (auch `AutoSuspended`), Batch- und Global-Variante zusätzlich
+- **Mehrfachauswahl**: mehrere suspendierte Zeilen anhaken und mit
+  **„Auswahl abschließen"** in einem Schritt fortsetzen – inklusive
+  „Alle sichtbaren auswählen" (respektiert die Suche)
 - Postfächer auswählen und direkt verschieben (`New-MoveRequest`)
 - Suspendierte Aufträge fortsetzen (`Resume-MoveRequest`)
 - Abgeschlossene Aufträge aufräumen (`Remove-MoveRequest`)

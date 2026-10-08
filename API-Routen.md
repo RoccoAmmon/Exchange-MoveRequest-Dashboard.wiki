@@ -85,25 +85,35 @@ Hintergrundjobs (Erstellen, Resume, Remove) laufen.
 Aktionen auf bestehende Aufträge. JSON-Body:
 
 ```json
-{ "Aktion": "resume", "BatchName": "MBX2026Q1", "Alle": false, "Identity": "" }
+{ "Aktion": "Resume", "BatchName": "MBX2026Q1", "Alle": false, "Identity": "" }
 ```
 
 | Feld | Bedeutung |
 |---|---|
-| `Aktion` | `resume` (suspendierte fortsetzen) oder `remove` (abgeschlossene löschen) |
+| `Aktion` | `Resume` (suspendierte fortsetzen) oder `Entfernen` (abgeschlossene löschen) |
 | `BatchName` | Ziel-Batch; leer = alle (wenn `Alle` true) |
 | `Alle` | `true` = globale Aktion über alle passenden Aufträge |
 | `Identity` | *(seit v2.4)* Identity **einer einzelnen** Anforderung – z. B. aus der `Identity`-Eigenschaft einer Detailzeile von `/api/data` |
+| `Identities` | *(seit v2.7)* Array von Identities aus der **Mehrfachauswahl** – der Server macht daraus genau **einen** Hintergrund-Auftrag |
 
-Auswahlregel: `Identity` hat Vorrang, dann `Alle`, dann `BatchName`. Ohne alle drei meldet der
-Server einen Fehler.
+Auswahlregel: `Identities` hat Vorrang, dann `Identity`, dann `Alle`, dann `BatchName`.
+Ohne alle meldet der Server einen Fehler.
 
 ```json
-{ "Aktion": "resume", "Identity": "0a1b2c3d-...\\user@firma.de" }
+{ "Aktion": "Resume", "Identity": "0a1b2c3d-...\\user@firma.de" }
 ```
 
 Damit lässt sich genau die eine Zeile bedienen, für die im Dashboard hinter dem Status
 der Button **„Abschließen"** steht – ohne den ganzen Batch mitzuziehen.
+
+```json
+{ "Aktion": "Resume", "Identities": ["0a1b2c3d-...\\a@firma.de", "4e5f6a7b-...\\b@firma.de"] }
+```
+
+Das ist der Weg der Mehrfachauswahl: mehrere angehakte Zeilen, **ein** Auftrag mit einem
+Fortschrittsbalken statt eines Requests pro Zeile. Identities, die sich nicht auflösen
+lassen (z. B. zwischenzeitlich abgeschlossene Anforderungen), werden protokolliert und
+übersprungen – der Rest der Auswahl läuft trotzdem.
 
 `remove` löscht ausschließlich die MoveRequest-Einträge, die Postfächer bleiben unberührt.
 
