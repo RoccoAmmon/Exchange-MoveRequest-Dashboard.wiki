@@ -54,6 +54,25 @@ unangetastet; bleibt das Präfix belegt, bricht der Start mit den oben genannten
 bereits beim Start und schreibt beim Fehlschlag die zum Fehlerzeitpunkt laufenden Prozesse,
 die Port-Listener (PID/Prozess) und die `netsh`-Reservierungen ins Log – dazu drei Abhilfen.
 
+**Seit v2.8** ist auch der Timing-Fleck geschlossen. Die Prüfung lief bisher nur *einmal* – und
+zwar **vor** Snap-In und erster Sammlung. Genau diese rund 11 Sekunden dauert es, bis der eigene
+`$Listener.Start()` kommt; wird das Präfix dazwischen übernommen, kam der Fehler 32 trotz
+Auto-Stopp (Praxistest: Port um 12:00:22 frei, um 12:00:33 belegt). Jetzt:
+
+1. Prüfung beim Start (wie bisher),
+2. Prüfung erneut **unmittelbar vor jedem** `$Listener.Start()`,
+3. bei einem Fehler-32-Konflikt **ein Nachlegen** – mit frischem `HttpListener`, höchstens
+   3 Versuche.
+
+Der Zwischenraum auf den Millisekundenbereich verkleinert, und das Nachlegen fängt auch die
+verbleibende Race-Condition ab. Ohne `-KeinAutoStopp` wird nicht nachgelegt, damit sich zwei
+Instanzen nicht im Kreis gegenseitig beenden.
+
+**Zusätzlich:** Ein Comma-Bug (`return , $Treffer`) erzeugte zusammen mit der `@()`-Umbruchung
+ein Phantom-Element ohne Felder. Dadurch kam im Log die Fehlwarnung „Es läuft bereits eine
+weitere Dashboard-Instanz" samt der leeren Zeile `PID  (), Port :` – obwohl der Port frei war.
+Diese Wraps sind entfernt.
+
 ### Cmdlets nicht gefunden (`Get-MoveRequest` unbekannt)
 **Ursache:** Die Exchange Management Shell wurde nicht geladen (normale PowerShell gestartet).
 

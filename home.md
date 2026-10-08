@@ -35,6 +35,12 @@ bereitstellt.
 - Suspendierte Aufträge fortsetzen (`Resume-MoveRequest`)
 - Abgeschlossene Aufträge aufräumen (`Remove-MoveRequest`)
 - Vorabtest mit `-WhatIf`, Priorität und BadItemLimit aus der GUI wählen
+- **Light-Modus** (`-Light`, Alias `-NurStatus`): nur Anzeigename, Status, Quell-/Ziel-DB und
+  Batch – ganz ohne `Get-MoveRequestStatistics`, also deutlich schneller bei vielen hunderten
+  Verschiebeanforderungen
+- Beim Start wird geprüft, ob auf dem Port schon ein Dashboard läuft: dieses wird dann
+  automatisch beendet (zweimal geprüft, direkt vor dem Start des HTTP-Servers, seit v2.8 auch
+  mit einem Nachlegen bei Fehler 32)
 
 **Wer braucht es?**
 
