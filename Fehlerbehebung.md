@@ -42,6 +42,14 @@ Stop-Process -Id <PID>
 .\Exchange-MoveRequest-Dashboard.ps1 -Port 9090
 ```
 
+**Seit v2.6 muss das nicht mehr von Hand passieren:** Vor dem Start prüft das Skript per HTTP,
+ob auf dem Ziel-Port schon ein Dashboard antwortet, und beendet diese Instanz dann automatisch –
+zuerst sauber über deren `/api/stop` (das gibt das URL-Präfix sofort frei), erst danach notfalls
+per `Stop-Process`. Die Prozesssuche allein reicht dafür nicht: eine in einer *offenen Konsole*
+gestartete Instanz trägt den Skriptnamen nicht in der Kommandozeile ihrer `powershell.exe` –
+genau die war bisher der blinde Fleck. Mit `-KeinAutoStopp` bleibt die andere Instanz
+unangetastet; bleibt das Präfix belegt, bricht der Start mit den oben genannten Hinweisen ab.
+
 **Seit v2.5** erledigt das Skript diese Diagnose selbst: es meldet weitere laufende Instanzen
 bereits beim Start und schreibt beim Fehlschlag die zum Fehlerzeitpunkt laufenden Prozesse,
 die Port-Listener (PID/Prozess) und die `netsh`-Reservierungen ins Log – dazu drei Abhilfen.

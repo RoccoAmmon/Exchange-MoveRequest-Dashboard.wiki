@@ -19,6 +19,7 @@ Alle Parameter sind optional. Aufrufbeispiel:
 | `-Parallelitaet` | `int` | `4` | Anzahl paralleler `Get-MoveRequestStatistics`-Abrufe über einen Runspace-Pool (`1` = sequenziell) |
 | `-MaxDetailAbrufe` | `int` | `0` | Maximale Statistikabrufe pro Sammlung, `0` = unbegrenzt |
 | `-KeinBrowser` | `switch` | aus | Browser nicht automatisch öffnen |
+| `-KeinAutoStopp` | `switch` | aus | Andere Instanz auf demselben Port **nicht** automatisch beenden |
 
 ## Empfehlungen nach Szenario
 
@@ -33,8 +34,20 @@ Alle Parameter sind optional. Aufrufbeispiel:
 ## Details
 
 ### `-Port`
-Der `HttpListener` meldet den Port beim Start. Läuft bereits eine Instanz, hilft ein anderer Port.
-Die Reservierung `http://localhost:<Port>/` erfordert Administratorrechte.
+Der `HttpListener` meldet den Port beim Start. Die Reservierung `http://localhost:<Port>/`
+erfordert Administratorrechte.
+
+Läuft auf diesem Port **bereits eine Instanz dieses Dashboards, wird sie beim Start automatisch
+beendet** (v2.6): erst wird per HTTP geprüft, ob dort schon jemand antwortet, dann die fremde
+Instanz über ihre eigene `/api/stop`-Route sauber gestoppt, im Notfall per `Stop-Process`.
+Damit fällt der bekannte Fehler 32 („Datei wird von einem anderen Prozess verwendet") gar nicht
+mehr auf. Mit `-KeinAutoStopp` bleibt die andere Instanz unangetastet – dann scheitert der Start
+allerdings, solange das URL-Präfix belegt ist. Instanzen auf anderen Ports werden nie angerührt.
+
+### `-KeinAutoStopp`
+Schaltet das automatische Beenden anderer Instanzen ab (siehe `-Port`). Sinnvoll, wenn mehrere
+Dashboards parallel laufen sollen oder ein anderer Prozess bewusst auf dem Port bleiben soll.
+Im Log erscheint dann nur eine Warnung mit den laufenden Instanzen.
 
 ### `-CacheIntervall`
 Steuert den Sammlungs-Snapshot: überlappende Anfragen bekommen sofort den letzten Stand, statt die
