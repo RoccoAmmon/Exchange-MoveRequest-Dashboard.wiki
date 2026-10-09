@@ -44,12 +44,20 @@ Alle Postfachdatenbanken des Servers – Grundlage für die Quell-/Ziel-Auswahl 
 | `?typ=benutzer` | *(Standard)* Normale Benutzerpostfächer |
 | `?typ=sonder` | Nur Sonderpostfächer: **Arbitration, AuditLog, AuxAuditLog, öffentliche Postfächer, Archiv**, SystemMailbox, Migration, Discovery |
 | `?typ=alle` | Beides zusammen (Health-/Monitoring-Postfächer bleiben in keiner Ansicht) |
+| `?typ=archiv` | Alle Postfächer mit aktiviertem Archiv (auch Benutzerpostfächer); Postfächer, die nur die Archiv-Abfrage liefert, tragen zusätzlich die Kategorie `Archiv` |
 | *(ohne Parameter)* | Alle Benutzerpostfächer aller Datenbanken; die Zugehörigkeit steht in der Zeile |
 
 Jedes Objekt enthält neben `AnzeigeName`, `Adresse`, `Alias`, `Datenbank` und `Bewegt` auch
-`Typ` (die Kategorie, z. B. `Arbitration` oder `PublicFolder`) und `Schluessel` – die
+`Typ` (die Kategorie, z. B. `Arbitration` oder `PublicFolder`), die Kennung `Archiv`
+(`true`, wenn das Postfach ein aktiviertes Archiv hat) und `Schluessel` – die
 Identität für Auswahl und Verschiebung: zuerst die SMTP-Adresse, bei Sonderpostfächern oft
 ohne eigene Adresse dann Alias, Anzeigename bzw. DN.
+
+Die Liste wird aus mehreren `Get-Mailbox`-Abfragen zusammengeführt (Grundabfrage plus
+`-Arbitration`, `-AuditLog`, `-AuxAuditLog`, `-Migration`, `-PublicFolder`, `-Archive`) –
+nur so erscheinen System- und Arbitration-Postfächer überhaupt. Einzelne Schalter, die
+diese Exchange-Version nicht kennt, und Quellen mit Fehlern bleiben ohne Auswirkung auf
+die übrige Liste.
 
 ```powershell
 Invoke-RestMethod "http://localhost:8585/api/benutzer?quelle=MBX01"

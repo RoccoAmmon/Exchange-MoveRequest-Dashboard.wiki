@@ -32,7 +32,8 @@ bereitstellt.
   **„Auswahl abschließen"** in einem Schritt fortsetzen – inklusive
   „Alle sichtbaren auswählen" (respektiert die Suche)
 - Postfächer auswählen und direkt verschieben (`New-MoveRequest`) – dazu die **Postfachart**
-  umschalten: *Benutzerpostfächer*, *Sonderpostfächer* oder *Alle*. Sonderpostfächer
+  umschalten: *Benutzerpostfächer*, *Sonderpostfächer*, *Postfächer mit Archiv* oder *Alle*.
+  Sonderpostfächer
   (**Arbitration, AuditLog, AuxAuditLog, öffentliche Postfächer, Archiv**, SystemMailbox,
   Migration, Discovery) waren vorher ausgefiltert, jetzt separat anzeigbar, auswählbar und
   verschiebbar (Health-Postfächer bleiben verborgen)
@@ -48,6 +49,15 @@ bereitstellt.
 - **Versionsnummer in der Oberfläche** (seit v2.11): Marke neben der Überschrift, im
   Seitentitel und in der Fußzeile – sie wird aus dem `.NOTES`-Block des Skripts gelesen,
   Skript und Anzeige können also nicht auseinanderlaufen
+- **Sonderpostfächer wirklich abrufen** (seit v2.12): `Get-Mailbox` ohne Schalter liefert
+  System- und Arbitration-Postfächer nicht (Microsoft-Verhalten) – deshalb fragt das
+  Dashboard zusätzlich mit `-Arbitration`, `-AuditLog`, `-AuxAuditLog`, `-Migration`,
+  `-PublicFolder` und `-Archive` ab und führt die Treffer nach der Identität zusammen.
+  Jede Quelle läuft einzeln im `try`, ein Fehlschlag bleibt ohne Folgen auf die übrige
+  Liste; die Schalter werden vorab über `Get-Command` auf Verfügbarkeit geprüft
+- **Postfächer mit Archiv** (seit v2.12): eigene Ansicht in der Postfachart-Auswahl
+  (`?typ=archiv`) – zeigt auch ganz normale Benutzerpostfächer mit aktiviertem Archiv,
+  Zeilen mit eigenem Archiv-Postfach tragen die Kategorie `Archiv`
 
 **Wer braucht es?**
 
