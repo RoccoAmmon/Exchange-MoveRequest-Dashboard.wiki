@@ -45,6 +45,9 @@ bereitstellt.
 - Beim Start wird geprüft, ob auf dem Port schon ein Dashboard läuft: dieses wird dann
   automatisch beendet (zweimal geprüft, direkt vor dem Start des HTTP-Servers, seit v2.8 auch
   mit einem Nachlegen bei Fehler 32)
+- **Versionsnummer in der Oberfläche** (seit v2.11): Marke neben der Überschrift, im
+  Seitentitel und in der Fußzeile – sie wird aus dem `.NOTES`-Block des Skripts gelesen,
+  Skript und Anzeige können also nicht auseinanderlaufen
 
 **Wer braucht es?**
 
