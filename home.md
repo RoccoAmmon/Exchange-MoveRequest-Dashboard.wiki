@@ -66,6 +66,12 @@ bereitstellt.
   ggf. Dashboard als Administrator starten). Beim Skriptstart steht der
   eigene Kontext im Log (`Ausfuehrungskontext:`), denn `Start-Job` läuft als
   Kindprozess mit demselben Token
+- **Selbst-Elevation** (seit v2.14): startet das Skript ohne
+  Administrator-Rechte, wird es automatisch mit UAC elevated neu
+  gestartet – alle Parameter gehen mit, das Ausgangsfenster schliesst
+  sich. Bei Ablehnung der UAC-Frage läuft es ohne Erhebung weiter,
+  aber mit WARNUNG im Log und einem Hinweisdialog, denn System- und
+  Arbitration-Postfächer brauchen das erhöhte Token
 
 **Wer braucht es?**
 
