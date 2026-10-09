@@ -148,6 +148,35 @@ netstat -ano | findstr :8585
 
 ---
 
+## Warnung beim Stoppen: „Der angegebene Netzwerkname ist nicht mehr verfügbar"
+
+**Symptom** im Log, sobald Sie im Dashboard auf **„Server stoppen"** klicken:
+
+```text
+[WARNUNG] HTTP-Listener Fehler: Ausnahme beim Aufrufen von "Write" mit 3 Argument(en): "Der angegebene Netzwerkname ist nicht mehr verfügbar"
+[WARNUNG] Server-Stop angefordert.
+[INFO] HTTP-Server sauber heruntergefahren.
+[INFO] === Live-Dashboard beendet ===
+```
+
+**Ursache:** Der Klick bricht die laufende Browser-Anfrage ab (Tab zu, Polling beendet), während
+das Skript gerade in deren Response-Stream schreibt – Win32-Fehler 64. Formal eine
+`HttpListenerException`, inhaltlich nur der Weg des Clients. Der Stopp selbst funktioniert
+einwandfrei, wie die folgenden drei Zeilen zeigen.
+
+**Seit v2.9** erkennt das Skript solche Client-Abbrüche (Funktion
+`Test-BrowserVerbindungsabbruch`, Codes 64, 995, 1225, 1236, 10053, 10054, 10058) und
+protokolliert stattdessen:
+
+```text
+[STILL] Verbindung vom Browser geschlossen - Anfrage abgebrochen (beim Stoppen oder Schliessen des Tabs ganz normal).
+```
+
+Diese Zeile landet nur in der Datei, nicht auf der Konsole. Echte Listener-Fehler – etwa
+„Zugriff verweigert" (5) oder 10061 (Verbindung abgelehnt) – bleiben weiterhin eine WARNUNG.
+
+---
+
 ## Verschiebung startet nicht
 
 | Prüfung | Details |
