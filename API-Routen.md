@@ -13,7 +13,7 @@ sind auch außerhalb des Browsers nutzbar – z. B. für Monitoring, Auswertung 
 | `/` | GET | Dashboard-Seite (einmalig laden) | HTML |
 | `/api/data` | GET | Aktuelle MoveRequest-Daten | JSON |
 | `/api/databases` | GET | Alle Postfachdatenbanken | JSON |
-| `/api/benutzer` | GET | Postfächer einer Quelle bzw. aller Datenbanken | JSON |
+| `/api/benutzer` | GET | Postfächer einer Quelle bzw. aller Datenbanken, wahlweise Benutzer- oder Sonderpostfächer (`?typ=`) | JSON |
 | `/api/move` | POST | Verschiebeanforderungen erstellen | JSON |
 | `/api/move-status` | GET | Status/Ergebnisse gestarteter Aufträge | JSON |
 | `/api/move-aktion` | POST | Suspendierte fortsetzen / abgeschlossene löschen | JSON |
@@ -41,10 +41,19 @@ Alle Postfachdatenbanken des Servers – Grundlage für die Quell-/Ziel-Auswahl 
 | Parameter | Wirkung |
 |---|---|
 | `?quelle=NAME` | Nur Postfächer der angegebenen Quelldatenbank |
-| *(ohne Parameter)* | Alle Postfächer aller Datenbanken; die Zugehörigkeit steht in der Zeile |
+| `?typ=benutzer` | *(Standard)* Normale Benutzerpostfächer |
+| `?typ=sonder` | Nur Sonderpostfächer: **Arbitration, AuditLog, AuxAuditLog, öffentliche Postfächer, Archiv**, SystemMailbox, Migration, Discovery |
+| `?typ=alle` | Beides zusammen (Health-/Monitoring-Postfächer bleiben in keiner Ansicht) |
+| *(ohne Parameter)* | Alle Benutzerpostfächer aller Datenbanken; die Zugehörigkeit steht in der Zeile |
+
+Jedes Objekt enthält neben `AnzeigeName`, `Adresse`, `Alias`, `Datenbank` und `Bewegt` auch
+`Typ` (die Kategorie, z. B. `Arbitration` oder `PublicFolder`) und `Schluessel` – die
+Identität für Auswahl und Verschiebung: zuerst die SMTP-Adresse, bei Sonderpostfächern oft
+ohne eigene Adresse dann Alias, Anzeigename bzw. DN.
 
 ```powershell
 Invoke-RestMethod "http://localhost:8585/api/benutzer?quelle=MBX01"
+Invoke-RestMethod "http://localhost:8585/api/benutzer?typ=sonder"
 ```
 
 ### `POST /api/move`

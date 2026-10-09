@@ -31,7 +31,11 @@ bereitstellt.
 - **Mehrfachauswahl**: mehrere suspendierte Zeilen anhaken und mit
   **„Auswahl abschließen"** in einem Schritt fortsetzen – inklusive
   „Alle sichtbaren auswählen" (respektiert die Suche)
-- Postfächer auswählen und direkt verschieben (`New-MoveRequest`)
+- Postfächer auswählen und direkt verschieben (`New-MoveRequest`) – dazu die **Postfachart**
+  umschalten: *Benutzerpostfächer*, *Sonderpostfächer* oder *Alle*. Sonderpostfächer
+  (**Arbitration, AuditLog, AuxAuditLog, öffentliche Postfächer, Archiv**, SystemMailbox,
+  Migration, Discovery) waren vorher ausgefiltert, jetzt separat anzeigbar, auswählbar und
+  verschiebbar (Health-Postfächer bleiben verborgen)
 - Suspendierte Aufträge fortsetzen (`Resume-MoveRequest`)
 - Abgeschlossene Aufträge aufräumen (`Remove-MoveRequest`)
 - Vorabtest mit `-WhatIf`, Priorität und BadItemLimit aus der GUI wählen
