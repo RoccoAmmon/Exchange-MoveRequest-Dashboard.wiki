@@ -58,6 +58,14 @@ bereitstellt.
 - **Postfächer mit Archiv** (seit v2.12): eigene Ansicht in der Postfachart-Auswahl
   (`?typ=archiv`) – zeigt auch ganz normale Benutzerpostfächer mit aktiviertem Archiv,
   Zeilen mit eigenem Archiv-Postfach tragen die Kategorie `Archiv`
+- **Fehlerdiagnose bei fehlgeschlagenen Verschiebungen** (seit v2.13): jede
+  fehlgeschlagene Verschiebung nennt den Ausführungskontext des Jobs (Konto,
+  Administrator-Status, PowerShell-Version und -Bitness), Exception-Typ,
+  InnerException und `FullyQualifiedErrorId` – bei „Der Zugriff wurde
+  verweigert" zusätzlich den Handlungshinweis (manueller EMS-Vergleichstest,
+  ggf. Dashboard als Administrator starten). Beim Skriptstart steht der
+  eigene Kontext im Log (`Ausfuehrungskontext:`), denn `Start-Job` läuft als
+  Kindprozess mit demselben Token
 
 **Wer braucht es?**
 
