@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Betriebsserver | Windows Server mit Exchange Server **2019 On-Premises** |
+| Betriebsserver | Windows Server mit Exchange Server **2019 On-Premises** oder **Exchange SE (Subscription Edition)** |
 | Shell | Windows PowerShell 5.1 (Exchange Management Shell) |
 | Rechte | **Administrator** – `System.Net.HttpListener` benötigt HTTP-Reservierungsrechte |
 | Netzwerk | Zugriff auf den Exchange-Server; Localhost reicht, wenn das Skript dort läuft |

@@ -1,7 +1,7 @@
 # Exchange MoveRequest Dashboard – Wiki
 
 Willkommen im Wiki zum **Exchange-MoveRequest-Dashboard** – einem einzelnen PowerShell-Skript, das ein
-Live-Dashboard für Postfachverschiebungen (MoveRequests) auf einem Exchange Server 2019 On-Premises
+Live-Dashboard für Postfachverschiebungen (MoveRequests) auf einem Exchange Server 2019 On-Premises oder Exchange SE (Subscription Edition)
 bereitstellt.
 
 ## Seitenübersicht
